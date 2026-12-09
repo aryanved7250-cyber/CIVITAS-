@@ -1,154 +1,185 @@
 
+import { useState } from 'react';
+
 const modules = [
   {
-    number: "01",
-    name: "GOVMETRIX",
-    title: "Government Performance Analytics",
-    description: "Understand public performance through transparent data, metrics and insights.",
-    icon: "▥",
+    id: 'govmetrix',
+    name: 'GOVMETRIX',
+    title: 'Government Performance Analytics',
+    icon: '📊',
+    color: '#268fff',
+    description: 'Explore public performance indicators, governance data and accountability metrics.'
   },
   {
-    number: "02",
-    name: "CIVITAS CONNECT",
-    title: "Citizen Engagement",
-    description: "Submit civic complaints, track progress and participate in public governance.",
-    icon: "◎",
+    id: 'connect',
+    name: 'CIVITAS CONNECT',
+    title: 'Citizen Engagement',
+    icon: '🤝',
+    color: '#21cf91',
+    description: 'Submit civic complaints, track their progress and engage with public services.'
   },
   {
-    number: "03",
-    name: "CIVITAS INSIGHT",
-    title: "AI-Powered Civic Intelligence",
-    description: "Transform civic information into meaningful insights and analysis.",
-    icon: "✳",
+    id: 'insight',
+    name: 'CIVITAS INSIGHT',
+    title: 'AI Civic Intelligence',
+    icon: '🧠',
+    color: '#9b79ff',
+    description: 'Understand civic issues through AI-powered insights and analysis.'
   },
   {
-    number: "04",
-    name: "CIVITAS PROJECTS",
-    title: "Public Project Monitoring",
-    description: "Explore public projects, milestones and their reported progress.",
-    icon: "⌂",
+    id: 'projects',
+    name: 'CIVITAS PROJECTS',
+    title: 'Public Project Monitoring',
+    icon: '🏗️',
+    color: '#f5a34c',
+    description: 'Explore public projects, milestones and their implementation progress.'
   },
   {
-    number: "05",
-    name: "CIVITAS VERITAS",
-    title: "Evidence-Based Verification",
-    description: "Organise supporting evidence for transparent, human-reviewed verification.",
-    icon: "◇",
-  },
+    id: 'veritas',
+    name: 'CIVITAS VERITAS',
+    title: 'Evidence-Based Verification',
+    icon: '🔎',
+    color: '#21d6ce',
+    description: 'Organize supporting evidence and review civic information responsibly.'
+  }
 ];
 
-function App() {
+export default function App() {
+  const [activeModule, setActiveModule] = useState<string | null>(null);
+
+  const selected = modules.find(m => m.id === activeModule);
+
   return (
     <div className="app">
-      <header className="navbar">
-        <a className="brand" href="#">
+      <nav className="navbar">
+        <div className="brand">
           <span className="brand-mark">C</span>
-          <span>
-            <strong>CIVITAS</strong>
-            <small>CIVIC INTELLIGENCE</small>
-          </span>
-        </a>
+          CIVITAS
+        </div>
+        <button className="nav-button" onClick={() => setActiveModule(null)}>
+          {activeModule ? '← Home' : 'Explore Platform'}
+        </button>
+      </nav>
 
-        <nav>
-          <a href="#home">Home</a>
-          <a href="#modules">Our Modules</a>
-          <a href="#about">About</a>
-        </nav>
-
-        <a className="nav-button" href="#modules">Explore Platform ↗</a>
-      </header>
-
-      <main>
-        <section className="hero" id="home">
-          <div className="hero-content">
-            <span className="eyebrow">
-              A NEW APPROACH TO PUBLIC ACCOUNTABILITY
-            </span>
-
-            <h1>
-              Empowering Citizens.
-              <br />
-              <span>Strengthening Governance.</span>
-            </h1>
-
-            <p>
-              CIVITAS is an integrated civic intelligence platform
-              designed to connect citizens, public institutions and
-              transparent data through technology.
-            </p>
-
-            <div className="hero-actions">
-              <a className="primary-button" href="#modules">
-                Explore CIVITAS <span>→</span>
-              </a>
-              <a className="secondary-button" href="#about">
-                Discover Our Mission
-              </a>
-            </div>
-
-            <div className="hero-note">
-              <span className="status-dot" />
-              BUILDING A MORE ACCOUNTABLE PUBLIC ECOSYSTEM
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="orbit orbit-one" />
-            <div className="orbit orbit-two" />
-            <div className="visual-center">
-              <span>✦</span>
-              <strong>CIVITAS</strong>
-              <small>INTELLIGENCE FOR EVERYONE</small>
-            </div>
-            <div className="visual-tag tag-one">CITIZENS</div>
-            <div className="visual-tag tag-two">DATA</div>
-            <div className="visual-tag tag-three">GOVERNANCE</div>
-          </div>
-        </section>
-
-        <section className="intro" id="about">
-          <span className="section-label">THE CIVITAS ECOSYSTEM</span>
-          <h2>One platform. Five powerful modules.</h2>
-          <p>
-            An integrated approach to civic participation, public
-            transparency, project monitoring and evidence-based
-            accountability.
-          </p>
-        </section>
-
-        <section className="modules" id="modules">
-          {modules.map((module) => (
-            <article className="module-card" key={module.number}>
-              <div className="card-top">
-                <span className="module-number">{module.number}</span>
-                <span className="module-icon">{module.icon}</span>
+      {!selected ? (
+        <>
+          <section className="hero">
+            <div className="hero-content">
+              <div className="eyebrow">CIVIC INTELLIGENCE • PUBLIC ACCOUNTABILITY</div>
+              <h1>Building a More Transparent and Accountable Society.</h1>
+              <p>
+                An integrated civic intelligence platform connecting citizens,
+                public information and accountability through technology.
+              </p>
+              <div className="hero-actions">
+                <button className="primary-button" onClick={() => document.getElementById('modules')?.scrollIntoView({ behavior: 'smooth' })}>
+                  Explore Modules →
+                </button>
+                <button className="secondary-button" onClick={() => setActiveModule('connect')}>
+                  Citizen Connect
+                </button>
               </div>
-              <h3>{module.name}</h3>
-              <h4>{module.title}</h4>
-              <p>{module.description}</p>
-              <span className="module-link">Explore module ↗</span>
-            </article>
-          ))}
-        </section>
+              <div className="hero-note">
+                <span className="status-dot" />
+                Five integrated civic intelligence modules
+              </div>
+            </div>
 
-        <section className="mission">
-          <span className="section-label">OUR VISION</span>
-          <h2>Technology in service of the public good.</h2>
-          <p>
-            Making civic information more accessible and encouraging
-            informed participation in public accountability.
+            <div className="hero-visual">
+              <div className="orbit orbit-one" />
+              <div className="orbit orbit-two" />
+              <div className="visual-center">CIVITAS</div>
+              <div className="visual-tag tag-one">Transparency</div>
+              <div className="visual-tag tag-two">Accountability</div>
+              <div className="visual-tag tag-three">Intelligence</div>
+            </div>
+          </section>
+
+          <section className="intro" id="modules">
+            <div className="section-label">OUR ECOSYSTEM</div>
+            <h2>Five Modules. One Civic Vision.</h2>
+            <p>Choose a module to explore its capabilities.</p>
+          </section>
+
+          <section className="modules">
+            {modules.map((module, index) => (
+              <button
+                key={module.id}
+                className="module-card"
+                onClick={() => {
+                  setActiveModule(module.id);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+                style={{ cursor: 'pointer', textAlign: 'left', color: 'inherit' }}
+              >
+                <div className="card-top">
+                  <span className="module-number">0{index + 1}</span>
+                  <span className="module-icon">{module.icon}</span>
+                </div>
+                <h3>{module.name}</h3>
+                <p>{module.title}</p>
+                <span className="module-link">Explore Module →</span>
+              </button>
+            ))}
+          </section>
+
+          <section className="mission">
+            <div>
+              <div className="section-label">OUR MISSION</div>
+              <h2>Technology for public good.</h2>
+            </div>
+            <p>
+              CIVITAS aims to make civic information easier to understand,
+              public services easier to navigate and accountability more accessible.
+            </p>
+          </section>
+        </>
+      ) : (
+        <main style={{ maxWidth: 1100, margin: 'auto', padding: '65px 5%', minHeight: '70vh' }}>
+          <div className="section-label">CIVITAS PLATFORM / MODULE</div>
+          <div style={{ fontSize: 55, marginTop: 25 }}>{selected.icon}</div>
+          <h1 style={{ fontSize: 'clamp(32px, 5vw, 52px)', margin: '15px 0', fontFamily: 'Space Grotesk' }}>
+            {selected.name}
+          </h1>
+          <h2 style={{ color: selected.color, marginBottom: 20 }}>{selected.title}</h2>
+          <p style={{ color: '#b8c7df', lineHeight: 1.8, maxWidth: 700 }}>
+            {selected.description}
           </p>
-        </section>
-      </main>
 
-      <footer>
-        <div className="footer-brand">CIVITAS</div>
-        <p>AI-Powered Civic Intelligence & Public Accountability Platform</p>
-        <small>© 2026 CIVITAS. An independent project initiative.</small>
+          <div style={{
+            marginTop: 35,
+            padding: 28,
+            border: `1px solid ${selected.color}70`,
+            borderRadius: 18,
+            background: '#12243d'
+          }}>
+            <h2 style={{ marginBottom: 15 }}>Module Overview</h2>
+            <p style={{ color: '#b8c7df', lineHeight: 1.8 }}>
+              This module is part of the CIVITAS civic intelligence ecosystem.
+              Its interface and core workflows are being developed.
+              Data and services will be connected as implementation progresses.
+            </p>
+            <p style={{ color: '#f5bd50', marginTop: 20, fontSize: 13 }}>
+              Prototype module — live government integrations are not yet connected.
+            </p>
+          </div>
+
+          <button
+            className="primary-button"
+            style={{ border: 0, marginTop: 28 }}
+            onClick={() => {
+              setActiveModule(null);
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+          >
+            ← Back to CIVITAS Home
+          </button>
+        </main>
+      )}
+
+      <footer className="footer-brand">
+        CIVITAS • INTELLIGENCE FOR PUBLIC GOOD
       </footer>
     </div>
   );
 }
-
-export default App;
-  
